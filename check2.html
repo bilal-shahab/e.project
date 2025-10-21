@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Cart</title>
+  <style>
+    * {box-sizing: border-box; font-family: "Poppins", sans-serif;}
+    body {margin: 0; background: #f8f9fa;}
+    .navbar {
+      background: #222;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+    }
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      background: #007bff;
+      padding: 8px 15px;
+      border-radius: 6px;
+    }
+
+    .cart-container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      padding: 30px;
+    }
+    .cart-item {
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid #eee;
+      padding: 15px 0;
+    }
+    .cart-item img {
+      width: 80px;
+      height: 80px;
+      border-radius: 8px;
+      margin-right: 15px;
+      object-fit: cover;
+    }
+    .cart-item h3 {margin: 0;}
+    .cart-item p {color: gray;}
+
+    .checkout-btn {
+      background: #28a745;
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 16px;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+
+    /* Purchase form */
+    .form-container {
+      display: none;
+      margin-top: 25px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    .submit-btn {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      width: 100%;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <h1>🛒 Your Cart</h1>
+    <a href="index.html">⬅️ Continue Shopping</a>
+  </div>
+
+  <div class="cart-container">
+    <div id="cart-items"></div>
+    <h3 id="total"></h3>
+    <button class="checkout-btn" onclick="showForm()">Proceed to Purchase</button>
+
+    <div id="purchase-form" class="form-container">
+      <h2>Purchase Form</h2>
+      <form onsubmit="purchase(event)">
+        <input type="text" id="name" placeholder="Full Name" required />
+        <input type="text" id="address" placeholder="Address" required />
+        <input type="email" id="email" placeholder="Email" required />
+        <select id="payment" required>
+          <option value="">Select Payment</option>
+          <option>Credit Card</option>
+          <option>PayPal</option>
+          <option>Cash on Delivery</option>
+        </select>
+        <button type="submit" class="submit-btn">Confirm Purchase</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const cartItems = document.getElementById('cart-items');
+    const totalEl = document.getElementById('total');
+
+    function renderCart() {
+      if (cart.length === 0) {
+        cartItems.innerHTML = "<p>Your cart is empty.</p>";
+        totalEl.textContent = "";
+        document.querySelector(".checkout-btn").style.display = "none";
+        return;
+      }
+
+      let total = 0;
+      cartItems.innerHTML = "";
+      cart.forEach(item => {
+        total += item.price;
+        cartItems.innerHTML += `
+          <div class="cart-item">
+            <img src="${item.image}" alt="${item.name}">
+            <div>
+              <h3>${item.name}</h3>
+              <p>$${item.price.toFixed(2)}</p>
+            </div>
+          </div>`;
+      });
+      totalEl.textContent = "Total: $" + total.toFixed(2);
+    }
+
+    function showForm() {
+      document.getElementById("purchase-form").style.display = "block";
+    }
+
+    function purchase(e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      alert(`🎉 Thank you, ${name}! Your purchase was successful.`);
+      localStorage.removeItem('cart');
+      window.location.href = "index.html";
+    }
+
+    renderCart();
+  </script>
+
+</body>
+</html>

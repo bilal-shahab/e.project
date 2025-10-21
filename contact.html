@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FANOFAN</title>
+  <link rel="shortcut icon" href="pictures/logo.png" type="image/x-icon">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+body{
+    background-color: #173127;
+}
+
+.contact-container {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+}
+
+.contact-form {
+  background-color: #173127;
+  color: #fff;
+  width: 40%;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.contact-form h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.contact-form p {
+  font-size: 14px;
+  color: #cbd5e1;
+  margin-bottom: 30px;
+}
+
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-form label {
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.contact-form input,
+.contact-form textarea {
+  background: #1e293b;
+  border: none;
+  border-radius: 6px;
+  padding: 10px;
+  color: #fff;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: 2px solid #3b82f6;
+}
+
+.contact-form button {
+  background: #255238;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact-form button:hover {
+  background: #0f6834;
+}
+
+.contact-info {
+  margin-top: 30px;
+  font-size: 14px;
+  color: #cbd5e1;
+}
+
+.map {
+  width: 60%;
+  height: 100%;
+}
+
+/* footer {
+  text-align: center;
+  background-color: #fff;
+  padding: 10px;
+  color: #64748b;
+  font-size: 13px;
+} */
+
+@media (max-width: 900px) {
+  .contact-container {
+    flex-direction: column;
+  }
+  .contact-form,
+  .map {
+    width: 100%;
+    height: 50vh;
+  }
+}
+
+.map iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+
+
+</style>
+<body>
+<!-- Navbar -->
+<header>
+  <nav class="navbar">
+    <div class="logo">
+       <a href="index.html"><img src="pictures/logo.png" alt="FANOFAN Logo"></a>
+      <a href="index.html" class="brand" style="text-decoration: none;">FANOFAN</a>
+    </div>
+
+    <!-- Hamburger toggle -->
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="menu-icon">&#9776;</label>
+
+    <ul class="nav-links">
+      <li class="dropdown">
+        <a href="#">Ceiling Fans ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="Ac.html">AC/DC inverter</a></li>
+          <li><a href="deluix.html">Deluxe Ac 220 Series</a></li>
+          <!-- <li><a href="#">Hybrid (30 watt)</a></li>
+          <li><a href="#">Inverter Designer Series</a></li> -->
+        </ul>
+      </li>
+      <li><a href="bracket.html">Bracket Fans</a></li>
+      <li><a href="padistal.html">Pedestal Fans</a></li>
+      <li><a href="exhaust.html">Exhaust Fans</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <div class="icons">
+      <a href="" class="ser"><i class="fa-sharp fa-solid fa-magnifying-glass"></i></a>
+      <a href="user.html" class="us"><i class="fa-solid fa-user"></i></a>
+      <!-- <span class="icon">
+        🤍 <span class="count">0</span>
+      </span>
+      <span class="icon">
+        🛒 <span class="count cart">0</span>
+      </span> -->
+    </div>
+  </nav>
+</header>
+
+
+<div class="contact-container">
+    <div class="contact-form">
+      <h2>Contact Us</h2>
+      <p>Were here to help you. Fill out the form and well get back to you soon.</p>
+
+      <form onsubmit="return validateForm()">
+  <label>Full Name</label>
+  <input type="text" id="name" required pattern="^[A-Za-z\s]{2,50}$" placeholder="Full Name">
+
+  <label>Email Address</label>
+  <input type="email" id="email" required pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" placeholder="Email">
+
+  <label>Message</label>
+  <textarea id="message" required pattern="^[A-Za-z0-9\s.,!?'"()-]{10,500}$" placeholder="Your message"></textarea>
+
+  <button type="submit">Send Message</button>
+</form>
+
+
+      <div class="contact-info">
+        <p><strong>Email:</strong> fanofan.support@.com</p>
+        <p><strong>Phone:</strong> +92 311 555 0009</p>
+      </div>
+    </div>
+
+    <div class="map">
+      <iframe 
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3620.250933473394!2d67.06483797460922!3d24.8614628470131!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33bb1f734ad43%3A0x3b01f63e95b2c9e9!2sKarachi%2C%20Pakistan!5e0!3m2!1sen!2s!4v1700000000000"
+  width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy">
+</iframe>
+
+    </div>
+  </div>
+<!-- Final Footer -->
+
+<footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>Keep Exploring</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="bracket.html">Bracket Fan</a></li>
+          <li><a href="padistal.html">Padistal Fan</a></li>
+          <li><a href="exhaust.html">Exhaust Fan</a></li>
+          <li><a href="celling.html">Celling Fan</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Connect</h3>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <div class="social-icons">
+          <a href="map"><i class="fa-solid fa-location-dot"></i></a>
+          <a href="#">💬</a>
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h3>Stay in the Know</h3>
+        <p>
+          To stay in the loop of our latest Bracket Fan, Padistal, and Exhaust — sign up for our New FAN!
+        </p>
+        <div class="newsletter">
+          <input type="email" placeholder="Email Address" />
+          <button>Sign Up</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 The Inner Alignment Co.</p>
+      <div>
+        <a href="#">Site Credits</a>
+        <a href="#">Terms & Conditions</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+
+    <div class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</div>
+  </footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

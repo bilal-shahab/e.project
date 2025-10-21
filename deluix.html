@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FANOFAN</title>
+  <link rel="shortcut icon" href="pictures/logo.png" type="image/x-icon">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+<!-- Navbar -->
+<header>
+  <nav class="navbar">
+    <div class="logo">
+       <a href="index.html"><img src="pictures/logo.png" alt="FANOFAN Logo"></a>
+      <a href="index.html" class="brand" style="text-decoration: none;">FANOFAN</a>
+    </div>
+
+    <!-- Hamburger toggle -->
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="menu-icon">&#9776;</label>
+
+    <ul class="nav-links">
+      <li class="dropdown">
+        <a href="#">Ceiling Fans ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="Ac.html">AC/DC inverter</a></li>
+          <li><a href="deluix.html">Deluxe Ac 220 Series</a></li>
+          <!-- <li><a href="#">Hybrid (30 watt)</a></li>
+          <li><a href="#">Inverter Designer Series</a></li> -->
+        </ul>
+      </li>
+      <li><a href="bracket.html">Bracket Fans</a></li>
+      <li><a href="padistal.html">Pedestal Fans</a></li>
+      <li><a href="exhaust.html">Exhaust Fans</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <div class="icons">
+      <a href="" class="ser"><i class="fa-sharp fa-solid fa-magnifying-glass"></i></a>
+      <a href="user.html" class="us"><i class="fa-solid fa-user"></i></a>
+      <!-- <span class="icon">
+        🤍 <span class="count">0</span>
+      </span>
+      <span class="icon">
+        🛒 <span class="count cart">0</span>
+      </span> -->
+    </div>
+  </nav>
+</header>
+
+
+
+  <style>
+    body{
+      background-color: #173127;
+    }
+    /* ========== RESET & BASE STYLES ========== */
+    /* * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #007bff, #00bfff);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      margin-top: 50px;
+      font-size: 2.8em;
+      text-align: center;
+      letter-spacing: 1px;
+    } */
+
+    /* ========== CARD CONTAINER ========== */
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      width: 90%;
+      max-width: 1200px;
+      margin: 60px auto;
+    }
+
+    /* ========== CARD STYLING ========== */
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+      padding: 20px;
+      text-align: center;
+      transition: all 0.5s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.2), transparent);
+      transform: rotate(45deg);
+      transition: 1s;
+    }
+
+    .card:hover::before {
+      top: 0%;
+      left: 0%;
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      border-radius: 15px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.1);
+    }
+
+    .card h2 {
+      margin: 15px 0 10px;
+      font-size: 1.3em;
+      color: #000000;
+      letter-spacing: 0.5px;
+    }
+
+    .card p {
+      font-size: 0.95em;
+      color: #ffffff;
+      line-height: 1.4;
+    }
+
+    /* ========== HOVER EFFECT ========== */
+    .card:hover {
+      transform: translateY(-15px) rotate3d(1, 1, 0, 10deg);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+    }
+
+    /* ========== BUTTON STYLING ========== */
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 25px;
+      border: 2px solid #fff;
+      border-radius: 30px;
+      color: #000000;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #000000;
+      color: #d38383;
+      transform: scale(1.1);
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2em;
+        margin-top: 20px;
+      }
+    }
+
+
+    .card {
+      width: 270px;
+      height: 340px;
+      perspective: 1000px;
+    }
+
+    .inner-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.8s;
+    }
+
+    .card:hover .inner-card {
+      transform: rotateY(180deg);
+    }
+
+    .front, .back1 {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .front {
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+
+    .front img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .front h2 {
+      margin-top: 10px;
+      font-size: 1.2rem;
+      color: #000000;
+    }
+
+    .back1 {
+      background: #30533f;
+      color: #fff;
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .back1 h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .back1 p {
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .price {
+      margin-top: 12px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #ffeb3b;
+    }
+
+    .btn {
+      margin-top: 15px;
+      background: #fff;
+      color: #0097a7;
+      padding: 8px 18px;
+      border-radius: 25px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #ffeb3b;
+      color: #000;
+    }
+
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: #234234;
+      color: #333;
+      border-radius: 12px;
+      padding: 25px;
+      width: 320px;
+      text-align: center;
+      position: relative;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .close {
+      position: absolute;
+      right: 15px;
+      top: 10px;
+      font-size: 20px;
+      cursor: pointer;
+      color: #ffffff;
+    }
+
+    .modal-content img {
+      width: 100%;
+      height: 180px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+
+    /* Alert */
+    .alert {
+      position: fixed;
+      bottom: -100px;
+      right: 30px;
+      background: #00b894;
+      color: #fff;
+      border-radius: 10px;
+      padding: 15px 20px;
+      font-weight: 500;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transition: all 0.5s ease;
+      z-index: 2000;
+    }
+
+    .alert.show {
+      bottom: 30px;
+      opacity: 1;
+    }
+
+    .modal-content {
+  background: rgba(255, 255, 255, 0.1); /* transparent white layer */
+  border: 1px solid rgba(255, 255, 255, 0.2); /* subtle border */
+  border-radius: 16px;
+  backdrop-filter: blur(10px); /* glass blur effect */
+  -webkit-backdrop-filter: blur(10px); /* Safari support */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  padding: 20px;
+  text-align: center;
+  transition: all 0.3s ease;
+  color: #fff;
+}
+
+
+
+  </style>
+
+  <!-- <h1>FANoFAN Collection</h1> -->
+
+   <div class="card-container">
+
+    <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/dulex fans 220/dulex fan (1).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN RoyalDeluxe Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png dulex fans/dulex_fan__1_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN RoyalDeluxe Ceiling Fan</h3>
+        <p>Elegant fan with decorative gold trim and smooth airflow performance.</p>
+        <p>Power: 65W | Size: 56 inch</p>
+        <div class="price">PKR 9,800</div>
+        <button class="btn" onclick="openModal('FAN RoyalDeluxe Ceiling Fan', 'PKR 9,800', '65W', '56&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+    <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/dulex fans 220/dulex fan (2).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN StarDeluxe Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+                <img src="pictures/png dulex fans/dulex_fan__2_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN StarDeluxe Ceiling Fan</h3>
+        <p>Stylish ceiling fan with premium paint finish and copper motor.</p>
+        <p>Power: 60W | Size: 56 inch</p>
+        <div class="price">PKR 9,500</div>
+        <button class="btn" onclick="openModal('FAN StarDeluxe Ceiling Fan', 'PKR 9,500', '60W', '56&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+    <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/dulex fans 220/dulex fan (3).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN CrystalDeluxe Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png dulex fans/dulex_fan__3_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN CrystalDeluxe Ceiling Fan</h3>
+        <p>Modern crystal design with superior cooling and quiet operation.</p>
+        <p>Power: 68W | Size: 56 inch</p>
+        <div class="price">PKR 10,800</div>
+       <button class="btn" onclick="openModal('FAN CrystalDeluxe Ceiling Fan', 'PKR 10,800', '68W', '56&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+    <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/dulex fans 220/dulex fan (4).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN ClassicDeluxe Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png dulex fans/dulex_fan__4_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN ClassicDeluxe Ceiling Fan</h3>
+        <p>Traditional look with energy-efficient motor and strong air throw.</p>
+        <p>Power: 58W | Size: 48 inch</p>
+        <div class="price">PKR 8,900</div>
+        <button class="btn" onclick="openModal('FAN ClassicDeluxe Ceiling Fan', 'PKR 8,900', '58W', '48&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+    <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/dulex fans 220/dulex fan (5).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN AeroDeluxe Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png dulex fans/dulex_fan__5_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN AeroDeluxe Ceiling Fan</h3>
+        <p>Aerodynamic blades for smooth, noiseless performance.</p>
+        <p>Power: 62W | Size: 56 inch</p>
+        <div class="price">PKR 10,200</div>
+        <button class="btn" onclick="openModal('FAN AeroDeluxe Ceiling Fan', 'PKR 10,200', '62W', '56&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+    <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/dulex fans 220/dulex fan (6).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN PearlDeluxe Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png dulex fans/dulex_fan__6_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN PearlDeluxe Ceiling Fan</h3>
+        <p>Glossy pearl finish with high-speed motor for excellent air delivery</p>
+        <p>Power: 64W | Size: 56 inch</p>
+        <div class="price">PKR 9,700</div>
+        <button class="btn" onclick="openModal('FAN PearlDeluxe Ceiling Fan', 'PKR 9,700', '64W', '56&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+    <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/dulex fans 220/dulex fan (7).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN PrimeDeluxe Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png dulex fans/dulex_fan__7_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN PrimeDeluxe Ceiling Fan</h3>
+        <p>Sleek and modern design, suitable for luxury interiors.</p>
+        <p>Power: 70W | Size: 56 inch</p>
+        <div class="price">PKR 11,000</div>
+        <button class="btn" onclick="openModal('FAN PrimeDeluxe Ceiling Fan', 'PKR 11,000', '70W', '56&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+    <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/dulex fans 220/dulex fan (8).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN SmartDeluxe Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png dulex fans/dulex_fan__8_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN SmartDeluxe Ceiling Fan</h3>
+        <p>Remote-controlled deluxe fan with multiple speed settings.</p>
+        <p>Power: 60W | Size: 56 inch</p>
+        <div class="price">PKR 12,200</div>
+        <button class="btn" onclick="openModal('FAN SmartDeluxe Ceiling Fan', 'PKR 12,200', '60W', '56&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+     <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/dulex fans 220/dulex fan (9).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN BreezeDeluxe Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png dulex fans/dulex_fan__9_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN BreezeDeluxe Ceiling Fan</h3>
+        <p>Balanced airflow and durable blades, perfect for daily use.</p>
+        <p>Power: 55W | Size: 48 inch</p>
+        <div class="price">PKR 9,000</div>
+        <button class="btn" onclick="openModal('FAN BreezeDeluxe Ceiling Fan', 'PKR 9,000', '55W', '48&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/dulex fans 220/dulex fan (10).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN WindDeluxe Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png dulex fans/dulex_fan__10_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN WindDeluxe Ceiling Fan</h3>
+        <p>Metallic body with high-speed motor for maximum performance.</p>
+        <p>Power: 66W | Size: 56 inch</p>
+        <div class="price">PKR 10,400</div>
+        <button class="btn" onclick="openModal('FAN WindDeluxe Ceiling Fan', 'PKR 10,400', '66W', '56&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+    <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/dulex fans 220/dulex fan (11).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN CoolDeluxe Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+         <img src="pictures/png dulex fans/dulex_fan__11_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN CoolDeluxe Ceiling Fan</h3>
+        <p>Premium-grade fan designed for large rooms with efficient cooling.</p>
+        <p>Power: 72W | Size: 60 inch</p>
+        <div class="price">PKR 11,500</div>
+        <button class="btn" onclick="openModal('FAN CoolDeluxe Ceiling Fan', 'PKR 11,500', '72W', '60&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+
+     <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/dulex fans 220/dulex fan (12).png" alt="FANoFAN StormFlow 16">
+        <h2>FAN UltraDeluxe Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png dulex fans/dulex_fan__12_-removebg-preview.png" alt="FANoFAN StormFlow 16" style="width: 0px;">
+        <h3>FAN UltraDeluxe Ceiling Fan</h3>
+        <p>Luxury ceiling fan with dual-color design and smooth rotation.</p>
+        <p>Power: 68W | Size: 56 inch</p>
+        <div class="price">PKR 12,800</div>
+        <button class="btn" onclick="openModal('FAN UltraDeluxe Ceiling Fan', 'PKR 12,800', '68W', '56&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  </div>
+
+
+
+  <!-- Modal -->
+  <div id="productModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <img id="modalImage" src="" alt="Fan Image">
+      <h3 id="modalTitle"></h3>
+      <p><b>Power:</b> <span id="modalPower"></span></p>
+      <p><b>Size:</b> <span id="modalSize"></span></p>
+      <p><b>Price:</b> <span id="modalPrice"></span></p>
+      <button class="btn" onclick="addToCart()">Add to Cart</button>
+    </div>
+  </div>
+
+  <!-- Alert -->
+  <div class="alert" id="successAlert"> Added to cart successfully!</div>
+
+  
+
+  <script>
+    const modal = document.getElementById("productModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalPrice = document.getElementById("modalPrice");
+    const modalPower = document.getElementById("modalPower");
+    const modalSize = document.getElementById("modalSize");
+    const modalImage = document.getElementById("modalImage");
+    const alertBox = document.getElementById("successAlert");
+
+
+    function openModal(name, price, power, size, element) {
+      modal.style.display = "flex";
+      modalTitle.innerHTML = name;
+      modalPrice.innerHTML = price;
+      modalPower.innerHTML = power;
+      modalSize.innerHTML = size;
+      modalImage.src = element.parentElement.querySelector("img").src;
+    }
+
+    function closeModal() {
+      modal.style.display = "none";
+    }
+
+    function addToCart() {
+      closeModal();
+      alertBox.classList.add("show");
+      setTimeout(() => {
+        alertBox.classList.remove("show");
+      }, 3000);
+    }
+
+    window.onclick = (event) => {
+      if (event.target === modal) {
+        closeModal();
+      }
+    };
+  </script>
+
+
+
+<!-- Pre Footer -->
+
+
+<!-- <section class="newsletter" aria-label="Newsletter signup">
+<div class="newsletter-inner">
+<h2>Any inquiries, please connect</h2>
+<form class="newsletter-form">
+<input type="email" placeholder="Enter your email address" required>
+<button type="submit">Submit</button>
+</form>
+<p>Stay in the loop with the latest from FANoFAN Fans! Sign up for our newsletter and be the first to know about exclusive offers, new arrivals. Join our community and make sure you never miss a beat!</p>
+</div>
+</section> -->
+
+
+<!-- Final Footer -->
+
+<footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>Keep Exploring</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="bracket.html">Bracket Fan</a></li>
+          <li><a href="padistal.html">Padistal Fan</a></li>
+          <li><a href="exhaust.html">Exhaust Fan</a></li>
+          <li><a href="celling.html">Celling Fan</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Connect</h3>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <div class="social-icons">
+          <a href="map"><i class="fa-solid fa-location-dot"></i></a>
+          <a href="#">💬</a>
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h3>Stay in the Know</h3>
+        <p>
+          To stay in the loop of our latest Bracket Fan, Padistal, and Exhaust — sign up for our New FAN!
+        </p>
+        <div class="newsletter">
+          <input type="email" placeholder="Email Address" />
+          <button>Sign Up</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 The Inner Alignment Co.</p>
+      <div>
+        <a href="#">Site Credits</a>
+        <a href="#">Terms & Conditions</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+
+    <div class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</div>
+  </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

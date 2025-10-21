@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FANOFAN</title>
+  <link rel="shortcut icon" href="pictures/logo.png" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background:  #173127;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: #30533f;
+      width: 350px;
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .logo {
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: bold;
+      text-align: left;
+      color: #fff;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #ffffff;
+      text-align: left;
+      margin: 6px 0 18px;
+    }
+
+    .input-box {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+      margin-bottom: 20px;
+      outline: none;
+    }
+
+    .input-box:focus {
+      border-color: #155215;
+      box-shadow: 0 0 4px rgba(37,117,252,0.3);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: #257937;
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #05360f;
+    }
+
+    .policy {
+      margin-top: 18px;
+      font-size: 13px;
+    }
+
+    .policy a {
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .policy a:hover {
+      text-decoration: underline;
+    }
+    img{
+        height: 100px;
+    }
+    .btn2{
+      margin-top: -500px;
+      display: flex;
+      align-items: end;
+      /* background-color: #ffffff; */
+      border-radius: 300px;
+      font-size: 25px;
+      border: none;
+      /* color: rgb(255, 255, 255); */
+    }
+
+  </style>
+</head>
+<body>
+  <button class="btn2"><a href="index.html"><i class="fa-solid fa-arrow-left"></i></a></button>
+  <div class="card">
+    <div class="logo">
+      <!-- Replace with your actual logo -->
+      <img src="pictures/logo.png" alt="FANoFAN">
+      <h3 style="color: #fff;">FANoFAN</h3>
+    </div>
+    <h2>Sign in</h2>
+    <p>Enter your email and we'll send you a verification code</p>
+    
+    <form onsubmit="return validateEmail()">
+      <input type="email" id="email" class="input-box" placeholder="Email" required>
+      <button type="submit" class="btn">Continue</button>
+    </form>
+
+    <div class="policy">
+      <a href="#">Privacy policy</a>
+    </div>
+  </div>
+
+  <script>
+    function validateEmail() {
+      const email = document.getElementById("email").value;
+      // Simple Regex for email validation
+      const regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+      if (!regex.test(email)) {
+        alert("Please enter a valid email address.");
+        return false; // Prevent form submission
+      }
+      return true; // Allow form submission
+    }
+  </script>
+</body>
+</html>

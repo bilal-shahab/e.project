@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FANOFAN</title>
+  <link rel="shortcut icon" href="pictures/logo.png" type="image/x-icon">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+<!-- Navbar -->
+<header>
+  <nav class="navbar">
+    <div class="logo">
+       <a href="index.html"><img src="pictures/logo.png" alt="FANOFAN Logo"></a>
+      <a href="index.html" class="brand" style="text-decoration: none;">FANOFAN</a>
+    </div>
+
+    <!-- Hamburger toggle -->
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="menu-icon">&#9776;</label>
+
+    <ul class="nav-links">
+      <li class="dropdown">
+        <a href="#">Ceiling Fans ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="Ac.html">AC/DC inverter</a></li>
+          <li><a href="deluix.html">Deluxe Ac 220 Series</a></li>
+          <!-- <li><a href="#">Hybrid (30 watt)</a></li>
+          <li><a href="#">Inverter Designer Series</a></li> -->
+        </ul>
+      </li>
+      <li><a href="bracket.html">Bracket Fans</a></li>
+      <li><a href="padistal.html">Pedestal Fans</a></li>
+      <li><a href="exhaust.html">Exhaust Fans</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <div class="icons">
+      <a href="" class="ser"><i class="fa-sharp fa-solid fa-magnifying-glass"></i></a>
+      <a href="user.html" class="us"><i class="fa-solid fa-user"></i></a>
+      <!-- <span class="icon">
+        🤍 <span class="count">0</span>
+      </span>
+      <span class="icon">
+        🛒 <span class="count cart">0</span>
+      </span> -->
+    </div>
+  </nav>
+</header>
+
+  <style>
+    body{
+      background-color: #173127;
+    }
+    /* ========== RESET & BASE STYLES ========== */
+    /* * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #007bff, #00bfff);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      margin-top: 50px;
+      font-size: 2.8em;
+      text-align: center;
+      letter-spacing: 1px;
+    } */
+
+    /* ========== CARD CONTAINER ========== */
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      width: 90%;
+      max-width: 1200px;
+      margin: 60px auto;
+    }
+
+    /* ========== CARD STYLING ========== */
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+      padding: 20px;
+      text-align: center;
+      transition: all 0.5s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.2), transparent);
+      transform: rotate(45deg);
+      transition: 1s;
+    }
+
+    .card:hover::before {
+      top: 0%;
+      left: 0%;
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      border-radius: 15px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.1);
+    }
+
+    .card h2 {
+      margin: 15px 0 10px;
+      font-size: 1.3em;
+      color: #000000;
+      letter-spacing: 0.5px;
+    }
+
+    .card p {
+      font-size: 0.95em;
+      color: #ffffff;
+      line-height: 1.4;
+    }
+
+    /* ========== HOVER EFFECT ========== */
+    .card:hover {
+      transform: translateY(-15px) rotate3d(1, 1, 0, 10deg);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+    }
+
+    /* ========== BUTTON STYLING ========== */
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 25px;
+      border: 2px solid #fff;
+      border-radius: 30px;
+      color: #000000;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #000000;
+      color: #d38383;
+      transform: scale(1.1);
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2em;
+        margin-top: 20px;
+      }
+    }
+
+
+
+    .card {
+      width: 270px;
+      height: 340px;
+      perspective: 1000px;
+    }
+
+    .inner-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.8s;
+    }
+
+    .card:hover .inner-card {
+      transform: rotateY(180deg);
+    }
+
+    .front, .back1 {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .front {
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+
+    .front img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .front h2 {
+      margin-top: 10px;
+      font-size: 1.2rem;
+      color: #000000;
+    }
+
+    .back1 {
+      background: #30533f;
+      color: #fff;
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .back1 h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .back1 p {
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .price {
+      margin-top: 12px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #ffeb3b;
+    }
+
+    .btn {
+      margin-top: 15px;
+      background: #fff;
+      color: #0097a7;
+      padding: 8px 18px;
+      border-radius: 25px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #ffeb3b;
+      color: #000;
+    }
+
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: #234234;
+      color: #333;
+      border-radius: 12px;
+      padding: 25px;
+      width: 320px;
+      text-align: center;
+      position: relative;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .close {
+      position: absolute;
+      right: 15px;
+      top: 10px;
+      font-size: 20px;
+      cursor: pointer;
+      color: #ffffff;
+    }
+
+    .modal-content img {
+      width: 100%;
+      height: 180px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+
+    /* Alert */
+    .alert {
+      position: fixed;
+      bottom: -100px;
+      right: 30px;
+      background: #00b894;
+      color: #fff;
+      border-radius: 10px;
+      padding: 15px 20px;
+      font-weight: 500;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transition: all 0.5s ease;
+      z-index: 2000;
+    }
+
+    .alert.show {
+      bottom: 30px;
+      opacity: 1;
+    }
+
+    .modal-content {
+  background: rgba(255, 255, 255, 0.1); /* transparent white layer */
+  border: 1px solid rgba(255, 255, 255, 0.2); /* subtle border */
+  border-radius: 16px;
+  backdrop-filter: blur(10px); /* glass blur effect */
+  -webkit-backdrop-filter: blur(10px); /* Safari support */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  padding: 20px;
+  text-align: center;
+  transition: all 0.3s ease;
+  color: #fff;
+}
+
+
+
+  </style>
+
+  <!-- <h1>FANoFAN Collection</h1> -->
+
+  <div class="card-container">
+
+   <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Brackets Fan Pic/bk1 (10).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN BreezeMax Bracket Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png bracket fans/bk1__10_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN BreezeMax Bracket Fan</h3>
+        <p>Compact wall-mounted fan with high-speed blades and low noise motor.</p>
+        <p>Power: 55W | Size: 12"</p>
+        <div class="price">PKR 4,200</div>
+       <button class="btn" onclick="openModal('FAN BreezeMax 12&quot; Bracket Fan', 'PKR 4,200', '55W', '12&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+    <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Brackets Fan Pic/bk1 (7).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN TurboAir Bracket Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png bracket fans/bk1__7_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN TurboAir Bracket Fan</h3>
+        <p>High-speed fan with oscillation and durable metal blades.</p>
+        <p>Power: 75W | Size: 16"</p>
+        <div class="price">PKR 5,100</div>
+        <button class="btn" onclick="openModal('FAN TurboAir 16&quot; Bracket Fan', 'PKR 5,100', '75W', '16&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Exhaust Fans/exhaust 1 (1).png" alt="FAN AirGuard">
+        <h2>FAN AirGuard Exhaust Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png exhaust fans/exhaust_1__1_-removebg-preview.png" alt="FAN AirGuard" style="width: 0px;">
+        <h3>FAN AirGuard Exhaust Fan</h3>
+        <p>Compact plastic body fan ideal for kitchens and small bathrooms.</p>
+        <p>Power: 45W | Size: 8"</p>
+        <div class="price">PKR 3,800</div>
+         <button class="btn" onclick="openModal( 'FAN AirGuard Exhaust Fan', 'PKR 3,800', '45W', '8&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+    <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Exhaust Fans/exhaust 1 (2).png" alt="FAN WindOut ">
+        <h2>FAN WindOut Exhaust Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png exhaust fans/exhaust_1__2_-removebg-preview.png" alt="FAN WindOut" style="width: 0px;">
+        <h3>FAN WindOut Exhaust Fan</h3>
+        <p>Stylish wall-mounted design with silent operation.</p>
+        <p>Power: 55W | Size: 10"</p>
+        <div class="price">PKR 4,400</div>
+         <button class="btn" onclick="openModal( 'FAN WindOut Exhaust Fan', 'PKR 4,400', '55W', '10&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img  src="pictures/Padistal fans/padistal 1 (1).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN CoolStand Pedestal Fan</h2>
+      </div>
+      <div class="back1">
+        <img  src="pictures/png padistal fans/padistal_1__1_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN CoolStand Pedestal Fan</h3>
+        <p>Classic pedestal fan with adjustable height and 3-speed settings.</p>
+        <p>Power: 75W | Size: 16"</p>
+        <div class="price">PKR 6,200</div>
+        <button class="btn" onclick="openModal('FAN CoolStand Pedestal Fan', 'PKR 6,200', '75W', '16&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+    <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Padistal fans/padistal 1 (2).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN TurboStand Pedestal Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png padistal fans/padistal_1__2_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN TurboStand Pedestal Fan</h3>
+        <p>Heavy-duty motor and wide-angle oscillation for large areas.</p>
+        <p>Power: 90W | Size: 18"</p>
+        <div class="price">PKR 7,100</div>
+         <button class="btn" onclick="openModal('FAN TurboStand Pedestal Fan', 'PKR 7,100', '90W', '18&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+   <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/dulex fans 220/dulex fan (1).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN RoyalDeluxe Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png dulex fans/dulex_fan__1_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN RoyalDeluxe Ceiling Fan</h3>
+        <p>Elegant fan with decorative gold trim and smooth airflow performance.</p>
+        <p>Power: 65W | Size: 56 inch</p>
+        <div class="price">PKR 9,800</div>
+        <button class="btn" onclick="openModal('FAN RoyalDeluxe Ceiling Fan', 'PKR 9,800', '65W', '56&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+    <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/dulex fans 220/dulex fan (2).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN StarDeluxe Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+                <img src="pictures/png dulex fans/dulex_fan__2_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN StarDeluxe Ceiling Fan</h3>
+        <p>Stylish ceiling fan with premium paint finish and copper motor.</p>
+        <p>Power: 60W | Size: 56 inch</p>
+        <div class="price">PKR 9,500</div>
+        <button class="btn" onclick="openModal('FAN StarDeluxe Ceiling Fan', 'PKR 9,500', '60W', '56&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+ <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Brackets Fan Pic/bk1 (9).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN CoolJet Bracket <br> Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png bracket fans/bk1__9_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN CoolJet Bracket Fan</h3>
+        <p>Sleek energy-efficient model ideal for homes and offices.</p>
+        <p>Power: 60W | Size: 14"</p>
+        <div class="price">PKR 4,750</div>
+               <button class="btn" onclick="openModal('FAN CoolJet 14&quot; Bracket Fan', 'PKR 4,750', '60W', '14&quot;', this)">Buy Now</button>
+       </div>
+    </div>
+  </div>
+
+    <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img  src="pictures/Brackets Fan Pic/Gemini_Generated_Image_1kgpfy1kgpfy1kgp-removebg-preview.png" alt="FANoFAN TurboMount 16">
+        <h2>FAN AirFlex Bracket <br> Fan</h2>
+      </div>
+      <div class="back1">
+        <img  src="pictures/Brackets Fan Pic/Gemini_Generated_Image_1kgpfy1kgpfy1kgp-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN AirFlex Bracket Fan</h3>
+        <p>Industrial-grade fan with adjustable tilt and metal guard.</p>
+        <p>Power: 90W | Size: 18"</p>
+        <div class="price">PKR 6,200</div>
+                <button class="btn" onclick="openModal('FAN AirFlex 18&quot; Bracket Fan', 'PKR 6,200', '90W', '18&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/AC-DC fans/ac-dc fans (1).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN BreezeMax AC/DC Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png AC DC fans/ac-dc_fans__1_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN BreezeMax AC/DC Ceiling Fan</h3>
+        <p>Energy-efficient hybrid fan with silent operation and modern blades.</p>
+        <p>Power: 60W | Size: 56 inch</p>
+        <div class="price">PKR 9,500</div>
+        <button class="btn" onclick="openModal('FAN BreezeMax AC/DC Ceiling Fan', 'PKR 9,500', '60W', '56&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+    <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/AC-DC fans/ac-dc fans (2).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN EcoWave AC/DC Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png AC DC fans/ac-dc_fans__2_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN EcoWave AC/DC Ceiling Fan</h3>
+        <p>Dual power mode with automatic switch between AC and DC for energy</p>
+        <p>Power: 55W | Size: 48 inch</p>
+        <div class="price">PKR 10,200</div>
+        <button class="btn" onclick="openModal('FAN EcoWave AC/DC Ceiling Fan', 'PKR 10,200', '55W', '48&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+<div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Exhaust Fans/exhaust 1 (3).png" alt="FAN AirFlow ">
+        <h2>FAN AirFlow Exhaust Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png exhaust fans/exhaust_1__3_-removebg-preview.png" alt="FAN AirFlow" style="width: 0px;">
+        <h3>FAN AirFlow Exhaust Fan</h3>
+        <p>High-speed motor for effective air removal and ventilation.</p>
+        <p>Power: 65W | Size: 12"</p>
+        <div class="price">PKR 4,900</div>
+         <button class="btn" onclick="openModal( 'FAN AirFlow Exhaust Fan', 'PKR 4,900', '65W', '12&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+    <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Exhaust Fans/exhaust 1 (4).png" alt="FAN PowerVent">
+        <h2>FAN PowerVent Exhaust Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png exhaust fans/exhaust_1__4_-removebg-preview.png" alt="FAN PowerVent" style="width: 0px;">
+        <h3>FAN PowerVent Exhaust Fan</h3>
+        <p>Heavy-duty exhaust fan suitable for commercial kitchens.</p>
+        <p>Power: 75W | Size: 14"</p>
+        <div class="price">PKR 5,600</div>
+        <button class="btn" onclick="openModal( 'FAN PowerVent Exhaust Fan', 'PKR 5,600', '75W', '14&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+<div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Padistal fans/padistal 1 (3).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN SilentAir Pedestal Fan</h2>
+      </div>
+      <div class="back1">
+         <img src="pictures/png padistal fans/padistal_1__3_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN SilentAir Pedestal Fan</h3>
+        <p>Ultra-quiet operation with aerodynamic blades for smooth airflow.</p>
+        <p>Power: 60W | Size: 14"</p>
+        <div class="price">PKR 5,800</div>
+         <button class="btn" onclick="openModal('FAN SilentAir Pedestal Fan', 'PKR 5,800', '60W', '14&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+    <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Padistal fans/padistal 1 (4).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN PowerStand Pedestal Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png padistal fans/padistal_1__4_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN PowerStand Pedestal Fan</h3>
+        <p>High-speed motor for industrial or hall use with tilt adjustment.</p>
+        <p>Power: 110W | Size: 20"</p>
+        <div class="price">PKR 8,500</div>
+        <button class="btn" onclick="openModal('FAN PowerStand Pedestal Fan', 'PKR 8,500', '110W', '20&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/dulex fans 220/dulex fan (3).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN CrystalDeluxe Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png dulex fans/dulex_fan__3_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN CrystalDeluxe Ceiling Fan</h3>
+        <p>Modern crystal design with superior cooling and quiet operation.</p>
+        <p>Power: 68W | Size: 56 inch</p>
+        <div class="price">PKR 10,800</div>
+       <button class="btn" onclick="openModal('FAN CrystalDeluxe Ceiling Fan', 'PKR 10,800', '68W', '56&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+    <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/dulex fans 220/dulex fan (4).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN ClassicDeluxe Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png dulex fans/dulex_fan__4_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN ClassicDeluxe Ceiling Fan</h3>
+        <p>Traditional look with energy-efficient motor and strong air throw.</p>
+        <p>Power: 58W | Size: 48 inch</p>
+        <div class="price">PKR 8,900</div>
+        <button class="btn" onclick="openModal('FAN ClassicDeluxe Ceiling Fan', 'PKR 8,900', '58W', '48&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Exhaust Fans/exhaust 1 (5).png" alt="FAN CoolVent">
+        <h2>FAN CoolVent Exhaust Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png exhaust fans/exhaust_1__5_-removebg-preview.png" alt="FAN CoolVent" style="width: 0px;">
+        <h3>FAN CoolVent Exhaust Fan</h3>
+        <p>Compact size with efficient air extraction for small spaces.</p>
+        <p>Power: 40W | Size: 6"</p>
+        <div class="price">PKR 3,200</div>
+         <button class="btn" onclick="openModal( 'FAN CoolVent Exhaust Fan', 'PKR 3,200', '40W', '6&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+    <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Exhaust Fans/exhaust 1 (6).png" alt="FAN SilentFlow ">
+        <h2>FAN SilentFlow Exhaust Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png exhaust fans/exhaust_1__6_-removebg-preview.png" alt="FAN SilentFlow" style="width: 0px;">
+        <h3>FAN SilentFlow Exhaust Fan</h3>
+        <p>Noise-free operation with energy-saving copper motor.</p>
+        <p>Power: 50W | Size: 10"</p>
+        <div class="price">PKR 4,600</div>
+         <button class="btn" onclick="openModal( 'FAN SilentFlow Exhaust Fan', 'PKR 4,600', '50W', '10&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/AC-DC fans/ac-dc fans (3).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN TurboFlow AC/DC Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+         <img src="pictures/png AC DC fans/ac-dc_fans__3_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN TurboFlow AC/DC Ceiling Fan</h3>
+        <p>High-speed performance with elegant metallic finish and strong airflow.</p>
+        <p>Power: 70W | Size: 56 inch</p>
+        <div class="price">PKR 11,000</div>
+        <button class="btn" onclick="openModal('FAN TurboFlow AC/DC Ceiling Fan', 'PKR 11,000', '70W', ' 56&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+    <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/AC-DC fans/ac-dc fans (4).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN AirLite AC/DC Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+         <img src="pictures/png AC DC fans/ac-dc_fans__4_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN AirLite AC/DC Ceiling Fan</h3>
+        <p>Lightweight body with aerodynamic blades for quiet and smooth airflow.</p>
+        <p>Power: 50W | Size: 48 inch</p>
+        <div class="price">PKR 8,800</div>
+       <button class="btn" onclick="openModal('FAN AirLite AC/DC Ceiling Fan', 'PKR 8,800', '50W', '48&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Brackets Fan Pic/bk1 (6).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN WindPro Bracket Fan</h2>
+      </div>
+      <div class="back1">
+         <img src="pictures/png bracket fans/bk1__6_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN WindPro Bracket Fan</h3>
+        <p>High-performance copper motor with smooth oscillation.</p>
+        <p>Power: 80W | Size: 16"</p>
+        <div class="price">PKR 5,400</div>
+                <button class="btn" onclick="openModal('FAN WindPro 16&quot; Bracket Fan', 'PKR  5,400', '80W', '16&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+    <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Brackets Fan Pic/bk1 (8).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN SilentBreeze Bracket Fan</h2>
+      </div>
+      <div class="back1">
+         <img src="pictures/png bracket fans/bk1__8_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN SilentBreeze Bracket Fan</h3>
+        <p>Ultra-quiet operation perfect for study rooms or hospitals.</p>
+        <p>Power: 50W | Size: 12"</p>
+        <div class="price">PKR 4,500</div>
+              <button class="btn" onclick="openModal('FAN SilentBreeze 12&quot; Bracket Fan', 'PKR 4,500', '50W', '12&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Padistal fans/padistal 1 (5).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN AirMaxx Pedestal Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png padistal fans/padistal_1__5_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN AirMaxx Pedestal Fan</h3>
+        <p>Energy-efficient fan with strong airflow and elegant design.</p>
+        <p>Power: 70W | Size: 16"</p>
+        <div class="price">PKR 6,600</div>
+         <button class="btn" onclick="openModal('FAN AirMaxx Pedestal Fan', 'PKR 6,600', '70W', '16&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+    <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Padistal fans/padistal 1 (6).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN WindStar Pedestal Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png padistal fans/padistal_1__6_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN WindStar Pedestal Fan</h3>
+        <p>Premium quality metal stand with high air delivery and long life.</p>
+        <p>Power: 85W | Size: 18"</p>
+        <div class="price">PKR 7,300</div>
+         <button class="btn" onclick="openModal('FAN WindStar Pedestal Fan', 'PKR 7,300', '85W', '18&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+   <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/AC-DC fans/ac-dc fans (5).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN SilentAir AC/DC Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png AC DC fans/ac-dc_fans__5_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN SilentAir AC/DC Ceiling Fan</h3>
+        <p>Ultra-quiet motor ideal for bedrooms and offices.</p>
+        <p>Power: 52W | Size: 48 inch</p>
+        <div class="price">PKR 9,200</div>
+        <button class="btn" onclick="openModal('FAN SilentAir AC/DC Ceiling Fan', 'PKR 9,200', '52W', '48&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+    <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/AC-DC fans/ac-dc fans (6).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN PowerSpin AC/DC Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+         <img src="pictures/png AC DC fans/ac-dc_fans__6_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN PowerSpin AC/DC Ceiling Fan</h3>
+        <p>Strong motor for maximum air delivery with modern aesthetics.</p>
+        <p>Power: 65W | Size: 56 inch</p>
+        <div class="price">PKR 10,800</div>
+        <button class="btn" onclick="openModal('FAN PowerSpin AC/DC Ceiling Fan', 'PKR 10,800', '65W', '56&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Exhaust Fans/exhaust 1 (7).png" alt="FAN AirMaster">
+        <h2>FAN AirMaster Exhaust Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png exhaust fans/exhaust_1__7_-removebg-preview.png" alt="FAN AirMaster" style="width: 0px;">
+        <h3>FAN AirMaster Exhaust Fan</h3>
+        <p>Industrial-grade fan for high humidity areas or workshops.</p>
+        <p>Power: 90W | Size: 16"</p>
+        <div class="price">PKR 6,800</div>
+         <button class="btn" onclick="openModal( 'FAN AirMaster Exhaust Fan', 'PKR 6,800', '90W', '16&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+    <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Exhaust Fans/exhaust 1 (8).png" alt="FAN TurboVent">
+        <h2>FAN TurboVent Exhaust Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png exhaust fans/exhaust_1__8_-removebg-preview.png" alt="FAN TurboVent" style="width: 0px;">
+        <h3>FAN TurboVent Exhaust Fan</h3>
+        <p>Metal-blade fan for strong airflow and long durability.</p>
+        <p>Power: 70W | Size: 12"</p>
+        <div class="price">PKR 5,200</div>
+         <button class="btn" onclick="openModal( 'FAN TurboVent Exhaust Fan', 'PKR 5,200', '70W', '12&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+ <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/dulex fans 220/dulex fan (5).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN AeroDeluxe Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png dulex fans/dulex_fan__5_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN AeroDeluxe Ceiling Fan</h3>
+        <p>Aerodynamic blades for smooth, noiseless performance.</p>
+        <p>Power: 62W | Size: 56 inch</p>
+        <div class="price">PKR 10,200</div>
+        <button class="btn" onclick="openModal('FAN AeroDeluxe Ceiling Fan', 'PKR 10,200', '62W', '56&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+    <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/dulex fans 220/dulex fan (6).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN PearlDeluxe Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png dulex fans/dulex_fan__6_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN PearlDeluxe Ceiling Fan</h3>
+        <p>Glossy pearl finish with high-speed motor for excellent air delivery</p>
+        <p>Power: 64W | Size: 56 inch</p>
+        <div class="price">PKR 9,700</div>
+        <button class="btn" onclick="openModal('FAN PearlDeluxe Ceiling Fan', 'PKR 9,700', '64W', '56&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+   <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Brackets Fan Pic/bk1 (11).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN PowerCool Bracket Fan</h2>
+      </div>
+      <div class="back1">
+         <img src="pictures/png bracket fans/bk1__11_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN PowerCool Bracket Fan</h3>
+        <p>Heavy-duty airflow with strong blades for large spaces.</p>
+        <p>Power: 110W | Size: 20"</p>
+        <div class="price">PKR 7,000</div>
+               <button class="btn" onclick="openModal('FAN PowerCool 20&quot; Bracket Fan', 'PKR 7,000', '110W', '20&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+    <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Brackets Fan Pic/bk1 (1).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN AirSwift 14" Bracket Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png bracket fans/bk1__1_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN AirSwift Bracket Fan</h3>
+        <p>Adjustable angle design with high-speed air delivery.</p>
+        <p>Power: 65W | Size: 14"</p>
+        <div class="price">PKR 4,900</div>
+               <button class="btn" onclick="openModal('FAN AirSwift 14&quot; Bracket Fan', 'PKR 4,900', '65W', '14&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+ <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Padistal fans/padistal 1 (7).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN JetCool Pedestal Fan</h2>
+      </div>
+      <div class="back1">
+         <img src="pictures/png padistal fans/padistal_1__7_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN JetCool Pedestal Fan</h3>
+        <p>Modern look with remote control and timer function.</p>
+        <p>Power: 80W | Size: 16"</p>
+        <div class="price">PKR 7,900</div>
+         <button class="btn" onclick="openModal('FAN JetCool Pedestal Fan', 'PKR 7,900', '80W', '16&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+    <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Padistal fans/padistal 1 (8).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN AirFlexx Pedestal Fan</h2>
+      </div>
+      <div class="back1">
+         <img src="pictures/png padistal fans/padistal_1__8_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN AirFlexx Pedestal Fan</h3>
+        <p>Compact adjustable stand ideal for small rooms and offices.</p>
+        <p>Power: 65W | Size: 14"</p>
+        <div class="price">PKR 5,500</div>
+         <button class="btn" onclick="openModal('FAN AirFlexx Pedestal Fan', 'PKR 5,500', '65W', '14&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/AC-DC fans/ac-dc fans (7).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN SmartBreeze AC/DC Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png AC DC fans/ac-dc_fans__7_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN SmartBreeze AC/DC Ceiling Fan</h3>
+        <p>Smart remote-controlled fan with energy monitoring system.</p>
+        <p>Power: 60W | Size: 56 inch</p>
+        <div class="price">PKR 12,500</div>
+        <button class="btn" onclick="openModal('FAN SmartBreeze AC/DC Ceiling Fan', 'PKR 12,500', '60W', '56&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+    <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/AC-DC fans/ac-dc fans (8).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN AeroCool AC/DC Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png AC DC fans/ac-dc_fans__8_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN AeroCool AC/DC Ceiling Fan</h3>
+        <p>Advanced blade design for 20% better airflow and low power use.</p>
+        <p>Power: 58W | Size: 48 inch</p>
+        <div class="price">PKR 9,700</div>
+        <button class="btn" onclick="openModal('FAN AeroCool AC/DC Ceiling Fan', 'PKR 9,700', '58W', '48&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+ <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Exhaust Fans/exhaust 1 (9).png" alt="FAN EcoFresh">
+        <h2>FAN EcoFresh Exhaust Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png exhaust fans/exhaust_1__9_-removebg-preview.png" alt="FAN EcoFresh" style="width: 0px;">
+        <h3>FAN EcoFresh Exhaust Fan</h3>
+        <p>Energy-efficient fan with modern matte finish.</p>
+        <p>Power: 48W | Size: 8"</p>
+        <div class="price">PKR 3,900</div>
+         <button class="btn" onclick="openModal( 'FAN EcoFresh Exhaust Fan', 'PKR 3,900', '48W', '8&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Exhaust Fans/exhaust 1 (10).png" alt="FAN StormAir ">
+        <h2>FAN StormAir Exhaust Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png exhaust fans/exhaust_1__10_-removebg-preview.png" alt="FAN StormAir" style="width: 0px;">
+        <h3>FAN StormAir Exhaust Fan</h3>
+        <p>Powerful suction ideal for restaurants and factories.</p>
+        <p>Power: 85W | Size: 14"</p>
+        <div class="price">PKR 6,200</div>
+        <button class="btn" onclick="openModal( 'FAN StormAir Exhaust Fan', 'PKR 6,200', '85W', '14&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+<div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/dulex fans 220/dulex fan (7).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN PrimeDeluxe Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png dulex fans/dulex_fan__7_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN PrimeDeluxe Ceiling Fan</h3>
+        <p>Sleek and modern design, suitable for luxury interiors.</p>
+        <p>Power: 70W | Size: 56 inch</p>
+        <div class="price">PKR 11,000</div>
+        <button class="btn" onclick="openModal('FAN PrimeDeluxe Ceiling Fan', 'PKR 11,000', '70W', '56&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+    <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/dulex fans 220/dulex fan (8).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN SmartDeluxe Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png dulex fans/dulex_fan__8_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN SmartDeluxe Ceiling Fan</h3>
+        <p>Remote-controlled deluxe fan with multiple speed settings.</p>
+        <p>Power: 60W | Size: 56 inch</p>
+        <div class="price">PKR 12,200</div>
+        <button class="btn" onclick="openModal('FAN SmartDeluxe Ceiling Fan', 'PKR 12,200', '60W', '56&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Brackets Fan Pic/0 (3).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN EcoWave Bracket Fan</h2>
+      </div>
+      <div class="back1">
+         <img src="pictures/Brackets Fan Pic/0 (3).png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN EcoWave Bracket Fan</h3>
+        <p>Energy-efficient motor with elegant matte finish.</p>
+        <p>Power: 70W | Size: 16"</p>
+        <div class="price">PKR 5,300</div>
+                <button class="btn" onclick="openModal('FAN EcoWave 16&quot; Bracket Fan', 'PKR 5,300', '70W', '16&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Brackets Fan Pic/0 (4).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN StormForce Bracket Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/Brackets Fan Pic/0 (4).png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN StormForce Bracket Fan</h3>
+        <p>Powerful airflow fan for industrial and commercial use.</p>
+        <p>Power: 95W | Size: 18"</p>
+        <div class="price">PKR 6,700</div>
+               <button class="btn" onclick="openModal('FAN StormForce 18&quot; Bracket Fan', 'PKR 6,700', '95W', '18&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Padistal fans/padistal 1 (9).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN EcoFlow Pedestal Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png padistal fans/padistal_1__9_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN EcoFlow Pedestal Fan</h3>
+        <p>Low-power consumption model with plastic blades and stable base.</p>
+        <p>Power: 68W | Size: 16"</p>
+        <div class="price">PKR 6,400</div>
+         <button class="btn" onclick="openModal('FAN EcoFlow Pedestal Fan', 'PKR 6,400', '68W', '16&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Padistal fans/padistal 1 (10).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN StormFlow Pedestal Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png padistal fans/padistal_1__10_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN StormFlow Pedestal Fan</h3>
+        <p>Heavy airflow with reinforced base and strong oscillation motor.</p>
+        <p>Power: 95W | Size: 18"</p>
+        <div class="price">PKR 7,600</div>
+         <button class="btn" onclick="openModal('FAN StormFlow Pedestal Fan', 'PKR 7,600', '95W', '18&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/AC-DC fans/ac-dc fans (9).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN WindPro AC/DC Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png AC DC fans/ac-dc_fans__9_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN WindPro AC/DC Ceiling Fan</h3>
+        <p>Heavy-duty copper motor ensures long-lasting performance.</p>
+        <p>Power: 68W | Size: 56 inch</p>
+        <div class="price">PKR 10,000</div>
+        <button class="btn" onclick="openModal('FAN WindPro AC/DC Ceiling Fan', 'PKR 10,000', '68W', '56&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/AC-DC fans/ac-dc fans (10).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN SkyGlide AC/DC Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+         <img src="pictures/png AC DC fans/ac-dc_fans__10_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN SkyGlide AC/DC Ceiling Fan</h3>
+        <p>Stylish ceiling fan with elegant curved blades and LED indicator.</p>
+        <p>Power: 62W | Size: 56 inch</p>
+        <div class="price">PKR 11,300</div>
+        <button class="btn" onclick="openModal('FAN SkyGlide AC/DC Ceiling Fan', 'PKR 11,300', '62W', '56&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Brackets Fan Pic/0 (1).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN AeroLite Bracket Fan</h2>
+      </div>
+      <div class="back1">
+         <img src="pictures/Brackets Fan Pic/0 (1).png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN AeroLite Bracket Fan</h3>
+        <p>Lightweight fan with durable blades and safety mesh.</p>
+        <p>Power: 52W | Size: 12"</p>
+        <div class="price">PKR 4,100</div>
+               <button class="btn" onclick="openModal('FAN AeroLite 12&quot; Bracket Fan', 'PKR 4,100', '52W', '12&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+
+     <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Brackets Fan Pic/0 (2).png" alt="FANoFAN StormFlow 16">
+        <h2>FAN UltraWind Bracket Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/Brackets Fan Pic/0 (2).png" alt="FANoFAN StormFlow 16" style="width: 0px;">
+        <h3>FAN UltraWind Bracket Fan</h3>
+        <p>Premium fan with remote control and built-in timer.</p>
+        <p>Power: 78W | Size: 16"</p>
+        <div class="price">PKR 6,000</div>
+                <button class="btn" onclick="openModal( 'FAN UltraWind 16&quot; Bracket Fan', 'PKR 6,000', '78W', '16&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+ <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Exhaust Fans/exhaust 1 (11).png" alt="FAN AeroVent Exhaust Fan">
+        <h2>FAN AeroVent Exhaust Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png exhaust fans/exhaust_1__11_-removebg-preview.png" alt="FAN AeroVent Exhaust Fan" style="width: 0px;">
+        <h3>FAN AeroVent Exhaust Fan</h3>
+        <p>Lightweight plastic frame with automatic shutter blades.</p>
+        <p>Power: 52W | Size: 10"</p>
+        <div class="price">PKR 4,500</div>
+        <button class="btn" onclick="openModal( 'FAN AeroVent Exhaust Fan', 'PKR 4,500', '52W', '10&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+
+     <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Exhaust Fans/exhaust 1 (12).png" alt="FAN UltraFlow">
+        <h2>FAN UltraFlow Exhaust Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png exhaust fans/exhaust_1__12_-removebg-preview.png" alt="FAN UltraFlow" style="width: 0px;">
+        <h3>FAN UltraFlow Exhaust Fan</h3>
+        <p>Heavy-duty metal fan for industrial ventilation systems.</p>
+        <p>Power: 95W | Size: 16"</p>
+        <div class="price">PKR 7,200</div>
+         <button class="btn" onclick="openModal( 'FAN UltraFlow Exhaust Fan', 'PKR 7,200', '95W', '16&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/dulex fans 220/dulex fan (9).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN BreezeDeluxe Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png dulex fans/dulex_fan__9_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN BreezeDeluxe Ceiling Fan</h3>
+        <p>Balanced airflow and durable blades, perfect for daily use.</p>
+        <p>Power: 55W | Size: 48 inch</p>
+        <div class="price">PKR 9,000</div>
+        <button class="btn" onclick="openModal('FAN BreezeDeluxe Ceiling Fan', 'PKR 9,000', '55W', '48&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+   <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/dulex fans 220/dulex fan (10).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN WindDeluxe Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png dulex fans/dulex_fan__10_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN WindDeluxe Ceiling Fan</h3>
+        <p>Metallic body with high-speed motor for maximum performance.</p>
+        <p>Power: 66W | Size: 56 inch</p>
+        <div class="price">PKR 10,400</div>
+        <button class="btn" onclick="openModal('FAN WindDeluxe Ceiling Fan', 'PKR 10,400', '66W', '56&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+<div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Padistal fans/padistal 1 (11).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN AeroStand Pedestal Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png padistal fans/padistal_1__11_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN AeroStand Pedestal Fan</h3>
+        <p>Lightweight fan with 3-speed rotary control and elegant design.</p>
+        <p>Power: 72W | Size: 16"</p>
+        <div class="price">PKR 6,000</div>
+        <button class="btn" onclick="openModal('FAN AeroStand Pedestal Fan', 'PKR 6,000', '72W', '16&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+
+     <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/Padistal fans/padistal 1 (12).png" alt="FANoFAN StormFlow 16">
+        <h2>FAN UltraCool Pedestal Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png padistal fans/padistal_1__12_-removebg-preview.png" alt="FANoFAN StormFlow 16" style="width: 0px;">
+        <h3>FAN UltraCool Pedestal Fan</h3>
+        <p>Industrial performance with powerful blades and adjustable neck.</p>
+        <p>Power: 115W | Size: 20"</p>
+        <div class="price">PKR 8,900</div>
+         <button class="btn" onclick="openModal('FAN UltraCool Pedestal Fan', 'PKR 8,900', '115W', '20&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/AC-DC fans/ac-dc fans (11).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN ComfortAir AC/DC Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png AC DC fans/ac-dc_fans__11_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN ComfortAir AC/DC Ceiling Fan</h3>
+        <p>Hybrid fan optimized for solar and inverter compatibility.</p>
+        <p>Power: 54W | Size: 48 inch</p>
+        <div class="price">PKR 10,600</div>
+        <button class="btn" onclick="openModal('FAN ComfortAir AC/DC Ceiling Fan', 'PKR 10,600', '54W', '48&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+
+     <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/AC-DC fans/ac-dc fans (12).png" alt="FANoFAN StormFlow 16">
+        <h2>FAN UltraCool AC/DC Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png AC DC fans/ac-dc_fans__12_-removebg-preview.png" alt="FANoFAN StormFlow 16" style="width: 0px;">
+        <h3>FAN UltraCool AC/DC Ceiling Fan</h3>
+        <p>Premium design with dynamic balance technology and motor.</p>
+        <p>Power: 66W | Size: 56 inch</p>
+        <div class="price">PKR 12,000</div>
+        <button class="btn" onclick="openModal('FAN UltraCool AC/DC Ceiling Fan', 'PKR 12,000', '66W', '56&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/dulex fans 220/dulex fan (11).png" alt="FANoFAN TurboMount 16">
+        <h2>FAN CoolDeluxe Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+         <img src="pictures/png dulex fans/dulex_fan__11_-removebg-preview.png" alt="FANoFAN TurboMount 16" style="width: 0px;">
+        <h3>FAN CoolDeluxe Ceiling Fan</h3>
+        <p>Premium-grade fan designed for large rooms with efficient cooling.</p>
+        <p>Power: 72W | Size: 60 inch</p>
+        <div class="price">PKR 11,500</div>
+        <button class="btn" onclick="openModal('FAN CoolDeluxe Ceiling Fan', 'PKR 11,500', '72W', '60&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+
+     <div class="card">
+    <div class="inner-card">
+      <div class="front">
+        <img src="pictures/dulex fans 220/dulex fan (12).png" alt="FANoFAN StormFlow 16">
+        <h2>FAN UltraDeluxe Ceiling Fan</h2>
+      </div>
+      <div class="back1">
+        <img src="pictures/png dulex fans/dulex_fan__12_-removebg-preview.png" alt="FANoFAN StormFlow 16" style="width: 0px;">
+        <h3>FAN UltraDeluxe Ceiling Fan</h3>
+        <p>Luxury ceiling fan with dual-color design and smooth rotation.</p>
+        <p>Power: 68W | Size: 56 inch</p>
+        <div class="price">PKR 12,800</div>
+        <button class="btn" onclick="openModal('FAN UltraDeluxe Ceiling Fan', 'PKR 12,800', '68W', '56&quot;', this)">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  </div>
+
+
+  <!-- Modal -->
+  <div id="productModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <img id="modalImage" src="" alt="Fan Image">
+      <h3 id="modalTitle"></h3>
+      <p><b>Power:</b> <span id="modalPower"></span></p>
+      <p><b>Size:</b> <span id="modalSize"></span></p>
+      <p><b>Price:</b> <span id="modalPrice"></span></p>
+      <button class="btn" onclick="addToCart()">Add to Cart</button>
+    </div>
+  </div>
+
+  <!-- Alert -->
+  <div class="alert" id="successAlert"> Added to cart successfully!</div>
+
+  
+
+  <script>
+    const modal = document.getElementById("productModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalPrice = document.getElementById("modalPrice");
+    const modalPower = document.getElementById("modalPower");
+    const modalSize = document.getElementById("modalSize");
+    const modalImage = document.getElementById("modalImage");
+    const alertBox = document.getElementById("successAlert");
+
+
+    function openModal(name, price, power, size, element) {
+      modal.style.display = "flex";
+      modalTitle.innerHTML = name;
+      modalPrice.innerHTML = price;
+      modalPower.innerHTML = power;
+      modalSize.innerHTML = size;
+      modalImage.src = element.parentElement.querySelector("img").src;
+    }
+
+    function closeModal() {
+      modal.style.display = "none";
+    }
+
+    function addToCart() {
+      closeModal();
+      alertBox.classList.add("show");
+      setTimeout(() => {
+        alertBox.classList.remove("show");
+      }, 3000);
+    }
+
+    window.onclick = (event) => {
+      if (event.target === modal) {
+        closeModal();
+      }
+    };
+  </script>
+
+
+<!-- Pre Footer -->
+
+
+<!-- <section class="newsletter" aria-label="Newsletter signup">
+<div class="newsletter-inner">
+<h2>Any inquiries, please connect</h2>
+<form class="newsletter-form">
+<input type="email" placeholder="Enter your email address" required>
+<button type="submit">Submit</button>
+</form>
+<p>Stay in the loop with the latest from FANoFAN Fans! Sign up for our newsletter and be the first to know about exclusive offers, new arrivals. Join our community and make sure you never miss a beat!</p>
+</div>
+</section> -->
+
+
+<!-- Final Footer -->
+
+<footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>Keep Exploring</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="bracket.html">Bracket Fan</a></li>
+          <li><a href="padistal.html">Padistal Fan</a></li>
+          <li><a href="exhaust.html">Exhaust Fan</a></li>
+          <li><a href="celling.html">Celling Fan</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Connect</h3>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <div class="social-icons">
+          <a href="map"><i class="fa-solid fa-location-dot"></i></a>
+          <a href="#">💬</a>
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h3>Stay in the Know</h3>
+        <p>
+          To stay in the loop of our latest Bracket Fan, Padistal, and Exhaust — sign up for our New FAN!
+        </p>
+        <div class="newsletter">
+          <input type="email" placeholder="Email Address" />
+          <button>Sign Up</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 The Inner Alignment Co.</p>
+      <div>
+        <a href="#">Site Credits</a>
+        <a href="#">Terms & Conditions</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+
+    <div class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</div>
+  </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
+
